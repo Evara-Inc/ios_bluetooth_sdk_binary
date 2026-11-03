@@ -1,0 +1,43 @@
+# Generates EvaraExample.xcodeproj (`xcodegen generate`). The generated project
+# is committed, so opening it needs no tools.
+#
+# The SDK comes from the Swift package at the root of this repository, by
+# path, so this example always builds against the binary published here. Your
+# app adds the package by URL instead -- see ../README.md.
+name: EvaraExample
+options:
+  bundleIdPrefix: com.evarawaves.example
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.9"
+    CODE_SIGN_STYLE: Automatic
+    # Set your own team to run on a phone; the simulator needs none.
+    DEVELOPMENT_TEAM: ""
+packages:
+  EvaraBluetoothSDK:
+    path: ..
+targets:
+  EvaraExample:
+    type: application
+    platform: iOS
+    sources:
+      - path: EvaraExample
+    info:
+      path: EvaraExample/Info.plist
+      properties:
+        CFBundleDisplayName: "Evara Example"
+        # Required: iOS will not let an app use Bluetooth without it.
+        NSBluetoothAlwaysUsageDescription: "Evara Example uses Bluetooth to find and connect to your Evara device."
+        # Lets iOS relaunch the app for its devices in the background.
+        UIBackgroundModes:
+          - bluetooth-central
+        UILaunchScreen: {}
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.evarawaves.example
+        TARGETED_DEVICE_FAMILY: "1"
+        GENERATE_INFOPLIST_FILE: false
+    dependencies:
+      - package: EvaraBluetoothSDK
