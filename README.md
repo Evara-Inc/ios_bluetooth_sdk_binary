@@ -19,8 +19,11 @@ script; do not edit them by hand.
 - iOS 15 or later (device, or the simulator on Apple silicon or Intel Macs)
 - Xcode 27 or later (the version the SDK is built with)
 
-The simulator has no Bluetooth: the SDK loads there, but finding and
-connecting to a unit needs a real iPhone.
+The simulator has no Bluetooth, so finding and pairing with a real unit
+needs an iPhone. To build and test without one, `sdk.addSimulatedDevice()`
+adds a Wave in software that connects, answers commands and syncs through
+the SDK's own protocol (see *A simulated unit* in
+[`SDK_INTERFACE.md`](./SDK_INTERFACE.md)).
 
 ## Adding the SDK
 
@@ -28,15 +31,17 @@ connecting to a unit needs a real iPhone.
 
 1. **File › Add Package Dependencies…**
 2. Enter `https://github.com/Evara-Inc/ios_bluetooth_sdk_binary`.
-3. Choose **Up to Next Major Version** from the release you want, such as
-   `0.1.0`.
+3. Choose **Up to Next Minor Version** from the release you want, such as
+   `0.2.0`. Until 1.0 a minor version may change the API (see
+   [Versions](#versions)), so this takes patches but never an update that
+   would break your build.
 4. Add the **EvaraBluetoothSDK** library to your app target.
 
 ### `Package.swift`
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Evara-Inc/ios_bluetooth_sdk_binary", from: "0.1.0"),
+    .package(url: "https://github.com/Evara-Inc/ios_bluetooth_sdk_binary", .upToNextMinor(from: "0.2.0")),
 ],
 targets: [
     .target(name: "YourApp", dependencies: [
@@ -95,8 +100,12 @@ the binary published here. Set your development team to run it on a phone.
 ## Versions
 
 Releases follow semantic versioning and are tagged `v<version>`. Until 1.0, a
-minor version (0.**x**.0) may change the API; a patch version never does. Each
-release's notes are on its
+minor version (0.**x**.0) may change the API; a patch version never does. So
+depend on **Up to Next Minor** (`.upToNextMinor(from:)`), and move to the next
+minor version on purpose: `from:` and Up to Next Major would take it in a
+routine package update. What changed, and what an app built against the last
+version needs to change, is at the top of
+[`SDK_INTERFACE.md`](./SDK_INTERFACE.md). Each release's notes are on its
 [release page](https://github.com/Evara-Inc/ios_bluetooth_sdk_binary/releases).
 
 ## Support
