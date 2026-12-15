@@ -37,10 +37,18 @@ struct DeviceList: View {
             }
             .navigationTitle("Evara Example")
             .toolbar {
-                Button(sdk.isScanning ? "Stop scan" : "Scan") {
-                    if sdk.isScanning { sdk.stopScan() } else { sdk.startScan() }
+                // A Wave in software: it is listed with the scanned devices and
+                // connects like one, so the app runs with no unit at hand, and
+                // in the iOS Simulator, which has no Bluetooth.
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Button("Simulated unit") { sdk.addSimulatedDevice() }
                 }
-                .disabled(!sdk.bluetoothAvailable)
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button(sdk.isScanning ? "Stop scan" : "Scan") {
+                        if sdk.isScanning { sdk.stopScan() } else { sdk.startScan() }
+                    }
+                    .disabled(!sdk.bluetoothAvailable)
+                }
             }
         }
     }
