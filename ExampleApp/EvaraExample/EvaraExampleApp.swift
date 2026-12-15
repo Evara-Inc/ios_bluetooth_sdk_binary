@@ -1,7 +1,9 @@
 import SwiftUI
 import EvaraBluetoothSDK
 
-/// The smallest useful Evara app: find a unit, connect to it, and light it.
+/// The smallest useful Evara app: find a unit, connect to it, light it, keep
+/// its clock right (ClockRow), play a session on it and save favourites
+/// (SessionScreen), and read what it recorded (SyncScreen).
 ///
 /// One EvaraBTSDK for the life of the app, created here and handed down.
 @main
@@ -22,7 +24,14 @@ struct DeviceList: View {
         NavigationStack {
             List {
                 Section("Connected") {
-                    ForEach(sdk.connectedDevices) { ConnectedRow(device: $0) }
+                    ForEach(sdk.connectedDevices) { device in
+                        ConnectedRow(device: device)
+                        ClockRow(device: device)
+                        // Sessions need the firmware's support and a motor.
+                        NavigationLink("Session") { SessionScreen(device: device) }
+                            .disabled(device.welcome.map { !$0.supports(.sessions) || $0.waves.isEmpty } ?? true)
+                        NavigationLink("Sync") { SyncScreen(device: device) }
+                    }
                 }
                 Section("Paired") {
                     ForEach(sdk.pairedDevices) { device in
@@ -37,10 +46,24 @@ struct DeviceList: View {
             }
             .navigationTitle("Evara Example")
             .toolbar {
-                Button(sdk.isScanning ? "Stop scan" : "Scan") {
-                    if sdk.isScanning { sdk.stopScan() } else { sdk.startScan() }
+                // A Wave in software: it is listed with the scanned devices and
+                // connects like one, so the app runs with no unit at hand, and
+                // in the iOS Simulator, which has no Bluetooth. One whose clock
+                // is an hour or more ahead of the phone's shows ClockRow's prompt.
+                ToolbarItem(placement: .navigationBarLeading) {
+                    Menu("Simulated unit") {
+                        Button("Add one") { sdk.addSimulatedDevice() }
+                        Button("Add one with its clock 2 h ahead") {
+                            sdk.addSimulatedDevice(EvaraSimulatedUnit(clockOffset: 2 * 3600))
+                        }
+                    }
                 }
-                .disabled(!sdk.bluetoothAvailable)
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button(sdk.isScanning ? "Stop scan" : "Scan") {
+                        if sdk.isScanning { sdk.stopScan() } else { sdk.startScan() }
+                    }
+                    .disabled(!sdk.bluetoothAvailable)
+                }
             }
         }
     }
