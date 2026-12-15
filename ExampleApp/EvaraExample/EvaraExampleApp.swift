@@ -1,7 +1,8 @@
 import SwiftUI
 import EvaraBluetoothSDK
 
-/// The smallest useful Evara app: find a unit, connect to it, and light it.
+/// The smallest useful Evara app: find a unit, connect to it, light it, play a
+/// session on it (SessionScreen) and read what it recorded (SyncScreen).
 ///
 /// One EvaraBTSDK for the life of the app, created here and handed down.
 @main
@@ -22,7 +23,13 @@ struct DeviceList: View {
         NavigationStack {
             List {
                 Section("Connected") {
-                    ForEach(sdk.connectedDevices) { ConnectedRow(device: $0) }
+                    ForEach(sdk.connectedDevices) { device in
+                        ConnectedRow(device: device)
+                        // Sessions need the firmware's support and a motor.
+                        NavigationLink("Session") { SessionScreen(device: device) }
+                            .disabled(device.welcome.map { !$0.supports(.sessions) || $0.waves.isEmpty } ?? true)
+                        NavigationLink("Sync") { SyncScreen(device: device) }
+                    }
                 }
                 Section("Paired") {
                     ForEach(sdk.pairedDevices) { device in

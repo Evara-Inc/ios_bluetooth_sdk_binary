@@ -8,14 +8,18 @@
 
 /* Begin PBXBuildFile section */
 		C827CE0187C25BFFB078E572 /* EvaraExampleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55CCDC0A76146AFD18DF99B9 /* EvaraExampleApp.swift */; };
+		CE06993CAB0F26133A66484E /* SessionScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 016D3B0AA4AB12AC7063F6D3 /* SessionScreen.swift */; };
 		D4E037C2D690E177E9830D39 /* EvaraBluetoothSDK in Frameworks */ = {isa = PBXBuildFile; productRef = E79B2780288BF8E8A507445D /* EvaraBluetoothSDK */; };
+		EBB8F8306BE1E90251DFAA16 /* SyncScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA0BE7384C5BCDBD2DCB26C7 /* SyncScreen.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		016D3B0AA4AB12AC7063F6D3 /* SessionScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionScreen.swift; sourceTree = "<group>"; };
 		55CCDC0A76146AFD18DF99B9 /* EvaraExampleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvaraExampleApp.swift; sourceTree = "<group>"; };
 		B392D1704741C796656D8CD5 /* ios_bluetooth_sdk_binary */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ios_bluetooth_sdk_binary; path = ..; sourceTree = SOURCE_ROOT; };
 		B45B3A56033A1AE41F734748 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		BD93B734A4831690D2D1AA82 /* EvaraExample.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = EvaraExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		EA0BE7384C5BCDBD2DCB26C7 /* SyncScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SyncScreen.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -52,6 +56,8 @@
 			children = (
 				55CCDC0A76146AFD18DF99B9 /* EvaraExampleApp.swift */,
 				B45B3A56033A1AE41F734748 /* Info.plist */,
+				016D3B0AA4AB12AC7063F6D3 /* SessionScreen.swift */,
+				EA0BE7384C5BCDBD2DCB26C7 /* SyncScreen.swift */,
 			);
 			path = EvaraExample;
 			sourceTree = "<group>";
@@ -129,6 +135,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				C827CE0187C25BFFB078E572 /* EvaraExampleApp.swift in Sources */,
+				CE06993CAB0F26133A66484E /* SessionScreen.swift in Sources */,
+				EBB8F8306BE1E90251DFAA16 /* SyncScreen.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
