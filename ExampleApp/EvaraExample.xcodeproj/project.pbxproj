@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		85BF875F40EC48F52F45E5D5 /* ClockRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CA85087CC5BDAF0AB1637CC /* ClockRow.swift */; };
 		C827CE0187C25BFFB078E572 /* EvaraExampleApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55CCDC0A76146AFD18DF99B9 /* EvaraExampleApp.swift */; };
 		CE06993CAB0F26133A66484E /* SessionScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 016D3B0AA4AB12AC7063F6D3 /* SessionScreen.swift */; };
 		D4E037C2D690E177E9830D39 /* EvaraBluetoothSDK in Frameworks */ = {isa = PBXBuildFile; productRef = E79B2780288BF8E8A507445D /* EvaraBluetoothSDK */; };
@@ -16,6 +17,7 @@
 /* Begin PBXFileReference section */
 		016D3B0AA4AB12AC7063F6D3 /* SessionScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionScreen.swift; sourceTree = "<group>"; };
 		55CCDC0A76146AFD18DF99B9 /* EvaraExampleApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EvaraExampleApp.swift; sourceTree = "<group>"; };
+		8CA85087CC5BDAF0AB1637CC /* ClockRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClockRow.swift; sourceTree = "<group>"; };
 		B392D1704741C796656D8CD5 /* ios_bluetooth_sdk_binary */ = {isa = PBXFileReference; lastKnownFileType = folder; name = ios_bluetooth_sdk_binary; path = ..; sourceTree = SOURCE_ROOT; };
 		B45B3A56033A1AE41F734748 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		BD93B734A4831690D2D1AA82 /* EvaraExample.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = EvaraExample.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -54,6 +56,7 @@
 		388588EA108C2983C0C30F45 /* EvaraExample */ = {
 			isa = PBXGroup;
 			children = (
+				8CA85087CC5BDAF0AB1637CC /* ClockRow.swift */,
 				55CCDC0A76146AFD18DF99B9 /* EvaraExampleApp.swift */,
 				B45B3A56033A1AE41F734748 /* Info.plist */,
 				016D3B0AA4AB12AC7063F6D3 /* SessionScreen.swift */,
@@ -134,6 +137,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				85BF875F40EC48F52F45E5D5 /* ClockRow.swift in Sources */,
 				C827CE0187C25BFFB078E572 /* EvaraExampleApp.swift in Sources */,
 				CE06993CAB0F26133A66484E /* SessionScreen.swift in Sources */,
 				EBB8F8306BE1E90251DFAA16 /* SyncScreen.swift in Sources */,

@@ -1,8 +1,9 @@
 import SwiftUI
 import EvaraBluetoothSDK
 
-/// The smallest useful Evara app: find a unit, connect to it, light it, play a
-/// session on it (SessionScreen) and read what it recorded (SyncScreen).
+/// The smallest useful Evara app: find a unit, connect to it, light it, keep
+/// its clock right (ClockRow), play a session on it and save favourites
+/// (SessionScreen), and read what it recorded (SyncScreen).
 ///
 /// One EvaraBTSDK for the life of the app, created here and handed down.
 @main
@@ -25,6 +26,7 @@ struct DeviceList: View {
                 Section("Connected") {
                     ForEach(sdk.connectedDevices) { device in
                         ConnectedRow(device: device)
+                        ClockRow(device: device)
                         // Sessions need the firmware's support and a motor.
                         NavigationLink("Session") { SessionScreen(device: device) }
                             .disabled(device.welcome.map { !$0.supports(.sessions) || $0.waves.isEmpty } ?? true)
@@ -46,9 +48,15 @@ struct DeviceList: View {
             .toolbar {
                 // A Wave in software: it is listed with the scanned devices and
                 // connects like one, so the app runs with no unit at hand, and
-                // in the iOS Simulator, which has no Bluetooth.
+                // in the iOS Simulator, which has no Bluetooth. One whose clock
+                // is an hour or more ahead of the phone's shows ClockRow's prompt.
                 ToolbarItem(placement: .navigationBarLeading) {
-                    Button("Simulated unit") { sdk.addSimulatedDevice() }
+                    Menu("Simulated unit") {
+                        Button("Add one") { sdk.addSimulatedDevice() }
+                        Button("Add one with its clock 2 h ahead") {
+                            sdk.addSimulatedDevice(EvaraSimulatedUnit(clockOffset: 2 * 3600))
+                        }
+                    }
                 }
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button(sdk.isScanning ? "Stop scan" : "Scan") {

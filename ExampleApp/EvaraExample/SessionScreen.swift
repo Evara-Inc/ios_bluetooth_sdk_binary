@@ -1,7 +1,8 @@
 import SwiftUI
 import EvaraBluetoothSDK
 
-/// Play a waveform on the unit: start, adjust, stop.
+/// Play a waveform on the unit: start, adjust, stop; and the favourites its
+/// button plays.
 ///
 /// What is shown is `device.session`, the last state the unit gave, never a
 /// copy kept here. The unit reports most changes it makes itself (its duration
@@ -11,7 +12,9 @@ import EvaraBluetoothSDK
 struct SessionScreen: View {
     @ObservedObject var device: EvaraDevice
     @State private var setting = EvaraWaveSetting(wave: .calm, speed: 3, strength: 3)
+    @State private var favourites: [EvaraFavourite] = []
     @State private var message = ""
+    @State private var favouritesMessage = ""
 
     /// The waveforms this unit plays: it refuses any other.
     private var waves: [EvaraWave] { device.welcome?.waves ?? [] }
@@ -20,7 +23,7 @@ struct SessionScreen: View {
         Form {
             Section("Now") {
                 if let session = device.session, session.isRunning, let playing = session.setting {
-                    Text("\(playing.wave.name) · speed \(playing.speed) · strength \(playing.strength)")
+                    Text(Self.describe(playing))
                     Text("\(session.elapsedSeconds) s of \(session.durationSeconds) s"
                          + (session.source.map { ", started by \($0)" } ?? ""))
                         .font(.caption).foregroundStyle(.secondary)
@@ -56,6 +59,27 @@ struct SessionScreen: View {
             } footer: {
                 if !message.isEmpty { Text(message) }
             }
+
+            if device.welcome?.supports(.favourites) == true {
+                Section {
+                    ForEach(0..<2) { slot in
+                        HStack {
+                            Text("\(slot + 1): " + (favourites.first { $0.slot == slot }?.setting.map(Self.describe) ?? "empty"))
+                            Spacer()
+                            Button("Save the setting") {
+                                updateFavourites { try await device.setFavourite(slot: slot, to: setting) }
+                            }
+                            .buttonStyle(.borderless)
+                        }
+                    }
+                } header: {
+                    Text("Favourites")
+                } footer: {
+                    Text(favouritesMessage.isEmpty
+                         ? "What the Wave's button plays. Kept on the Wave this phone is connected to."
+                         : favouritesMessage)
+                }
+            }
         }
         .navigationTitle("Session")
         .onAppear {
@@ -65,6 +89,9 @@ struct SessionScreen: View {
                 setting = playing
             } else if let first = waves.first, !waves.contains(setting.wave) {
                 setting.wave = first
+            }
+            if device.welcome?.supports(.favourites) == true {
+                updateFavourites { try await device.getFavourites() }
             }
         }
         .onReceive(device.events.receive(on: DispatchQueue.main)) { event in
@@ -85,5 +112,21 @@ struct SessionScreen: View {
                 message = error.localizedDescription
             }
         }
+    }
+
+    /// Both favourite commands answer with both slots.
+    private func updateFavourites(_ command: @escaping () async throws -> [EvaraFavourite]) {
+        Task { @MainActor in
+            do {
+                favourites = try await command()
+                favouritesMessage = ""
+            } catch {
+                favouritesMessage = error.localizedDescription
+            }
+        }
+    }
+
+    private static func describe(_ setting: EvaraWaveSetting) -> String {
+        "\(setting.wave.name) · speed \(setting.speed) · strength \(setting.strength)"
     }
 }
