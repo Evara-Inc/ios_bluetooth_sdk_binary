@@ -97,7 +97,8 @@ open ExampleApp/EvaraExample.xcodeproj
 It uses the package in this repository by path, so it builds against exactly
 the binary published here. Set your development team to run it on a phone.
 In the Simulator, or with no unit at hand, **Simulated unit** (top left) adds a
-Wave in software to connect to instead.
+Wave in software to connect to instead. It stays listed until the app quits;
+your own app can take one away with `sdk.removeSimulatedDevice(device.id)`.
 
 ## Versions
 
