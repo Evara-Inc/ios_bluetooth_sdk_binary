@@ -32,7 +32,7 @@ the SDK's own protocol (see *A simulated unit* in
 1. **File › Add Package Dependencies…**
 2. Enter `https://github.com/Evara-Inc/ios_bluetooth_sdk_binary`.
 3. Choose **Up to Next Minor Version** from the release you want, such as
-   `0.2.0`. Until 1.0 a minor version may change the API (see
+   `0.3.0`. Until 1.0 a minor version may change the API (see
    [Versions](#versions)), so this takes patches but never an update that
    would break your build.
 4. Add the **EvaraBluetoothSDK** library to your app target.
@@ -41,7 +41,7 @@ the SDK's own protocol (see *A simulated unit* in
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Evara-Inc/ios_bluetooth_sdk_binary", .upToNextMinor(from: "0.2.0")),
+    .package(url: "https://github.com/Evara-Inc/ios_bluetooth_sdk_binary", .upToNextMinor(from: "0.3.0")),
 ],
 targets: [
     .target(name: "YourApp", dependencies: [
